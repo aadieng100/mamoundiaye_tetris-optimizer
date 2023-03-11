@@ -16,10 +16,14 @@ func GetTetris() {
 	Error(err)
 	tetris := string(data)
 	if len(strings.Split(tetris, "\n")) >= 4 {
+		var listTetris []string
 		if len(strings.Split(tetris, "\n")) == 4 {
-			fmt.Println("good")
+			listTetris=append(listTetris, tetris)
 		} else {
-			fmt.Println("ERROR")
+			listTetris=strings.Split(tetris,"\n")
+		}
+		if IsValide(listTetris){
+			fmt.Println("goood")
 		}
 	} else {
 		fmt.Println("ERROR")
@@ -34,9 +38,11 @@ func Error(err error) {
 }
 
 // verif if we vahe good tetris
-func Verif(s string) bool {
+func IsValide(s []string) bool {
  return true
 }
 
-//parse tetris
+// //parse tetris
+// func Parse(){
+// }
 
