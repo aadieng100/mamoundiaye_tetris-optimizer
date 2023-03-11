@@ -69,25 +69,27 @@ func IsValide(s [][]string) bool {
 func IslinkedDomino( s []string) bool{
 	isLinked:=false
 	linkednum:=0
+	domino:=0
 	for j, v := range s {
 		for i := 0; i < len(v); i++ {
 			if v[i]=='#'{
-				if i + 1<=len(v) && v[i+1]=='#'{
+				if i + 1<len(v)-1 && v[i+1]=='#'{
 					linkednum+=1
 				}
 				if i > 0 && v[i-1]=='#'{
 					linkednum+=1
 				}
-				if j > 0 && s[j][i]=='#'{
+				if j > 0 && s[j-1][i]=='#'{
 					linkednum+=1
 				}
-				if i <=len(s) && s[j+1][i]=='#'{
+				if j <len(s)-1 && s[j+1][i]=='#'{
 					linkednum+=1
 				}
+				domino+=1
 			}
 		}
 	}
-	if linkednum==6{
+	if linkednum==6 && domino==4{
 		isLinked=true
 	}
 return isLinked
