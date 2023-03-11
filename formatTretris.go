@@ -58,13 +58,39 @@ func IsValide(s [][]string) bool {
 		}else {
 			return false
 		}
+		if !IslinkedDomino(v){
+			return false
+		}
 	}
  return is_tetris
 }
+
 //verif if domino are linked
-
-func IslinkedDomino(){
-
+func IslinkedDomino( s []string) bool{
+	isLinked:=false
+	linkednum:=0
+	for j, v := range s {
+		for i := 0; i < len(v); i++ {
+			if v[i]=='#'{
+				if i + 1<=len(v) && v[i+1]=='#'{
+					linkednum+=1
+				}
+				if i > 0 && v[i-1]=='#'{
+					linkednum+=1
+				}
+				if j > 0 && s[j][i]=='#'{
+					linkednum+=1
+				}
+				if i <=len(s) && s[j+1][i]=='#'{
+					linkednum+=1
+				}
+			}
+		}
+	}
+	if linkednum==6{
+		isLinked=true
+	}
+return isLinked
 }
 // //parse tetris
 // func Parse(){
