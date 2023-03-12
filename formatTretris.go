@@ -14,10 +14,10 @@ func GetTetris() {
 
 	data, err := ioutil.ReadFile(file)
 	Error(err)
-	
+
 	tetris := string(data)
-	if  tetris[len(tetris)-1] == '\n'{
-		tetris=tetris[:len(tetris)-1]
+	if tetris[len(tetris)-1] == '\n' {
+		tetris = tetris[:len(tetris)-1]
 	}
 	if len(strings.Split(tetris, "\n")) >= 4 {
 		var listTetris []string
