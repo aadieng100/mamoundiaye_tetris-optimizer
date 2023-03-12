@@ -10,28 +10,32 @@ import (
 // get all tetris in file
 func GetTetris() {
 	args := os.Args[1:]
-	file := args[0]
-
-	data, err := ioutil.ReadFile(file)
-	Error(err)
-	tetris := string(data)
-	if len(strings.Split(tetris, "\n")) >= 4 {
-		var listTetris []string
-		if len(strings.Split(tetris, "\n")) == 4 {
-			listTetris=append(listTetris, tetris)
-		} else { 
-			listTetris=strings.Split(tetris,"\n\n")
-		}
-		var newlistTetris [][]string
-		for _, v := range listTetris {
-			newlistTetris=append(newlistTetris, strings.Split(v,"\n"))
-		}
-		if IsValide(newlistTetris){
-			fmt.Println("goood")
-		}else{
+	if len(os.Args)==2{
+		file := args[0]
+		data, err := ioutil.ReadFile(file)
+		Error(err)
+		tetris := string(data)
+		if len(strings.Split(tetris, "\n")) >= 4 {
+			var listTetris []string
+			if len(strings.Split(tetris, "\n")) == 4 {
+				listTetris=append(listTetris, tetris)
+			} else { 
+				listTetris=strings.Split(tetris,"\n\n")
+			}
+			var newlistTetris [][]string
+			for _, v := range listTetris {
+				newlistTetris=append(newlistTetris, strings.Split(v,"\n"))
+			}
+			fmt.Println(newlistTetris)
+			if IsValide(newlistTetris){
+				fmt.Println("goood")
+			}else{
+				fmt.Println("ERROR")
+			}
+		} else {
 			fmt.Println("ERROR")
 		}
-	} else {
+	}else {
 		fmt.Println("ERROR")
 	}
 }
