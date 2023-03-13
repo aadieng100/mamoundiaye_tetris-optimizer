@@ -76,6 +76,9 @@ func IslinkedDomino(s []string) bool {
 	domino := 0
 	for j, v := range s {
 		for i := 0; i < len(v); i++ {
+			if v[i] != '.' && v[i] != '#' {
+				return false
+			}
 			if v[i] == '#' {
 				if i+1 <= 3 && v[i+1] == '#' {
 					linkednum += 1
