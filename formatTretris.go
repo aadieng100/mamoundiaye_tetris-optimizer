@@ -146,7 +146,12 @@ func Verify(t []string, j int) bool {
 func DeletePoint(t []string ,i int) []string{
 	// str:=""
 	for _ ,v := range t {
-		v[i]==
+		for j, v := range v {
+			if i==j{
+				v[i]==
+			}
+		}
+		
 	}
 
 }
