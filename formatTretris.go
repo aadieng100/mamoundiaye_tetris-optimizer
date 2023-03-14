@@ -30,7 +30,10 @@ func GetTetris() ([][]string, string) {
 			newlistTetris = append(newlistTetris, strings.Split(v, "\n"))
 		}
 		if IsValide(newlistTetris) {
-			newlistTetris = Formate(newlistTetris)
+			newlistTetris = Formatex(newlistTetris)
+			for _, v := range newlistTetris {
+				Formatey(v)
+			}
 			return newlistTetris, ""
 		} else {
 			return newlistTetris, "ERROR"
@@ -112,13 +115,15 @@ func Formatex(s [][]string) [][]string {
 }
 
 // delete verticale space
-func Formatey(s []string) [][]string {
+func Formatey(s []string){
 	_s := []string{}
 	line := s[0]
+	nbry:=0
 	for i, v := range line {
-		if v=='.'{
-			if Verify(_s,i){
-
+		if v == '.' {
+			if Verify(_s, i - nbry) {
+				DeletePoint(s ,i- nbry)
+				nbry+=1
 			}
 		}
 	}
@@ -130,10 +135,10 @@ func Verify(t []string, j int) bool {
 	is := false
 	for _, v := range t {
 		for i := 0; i < len(v); i++ {
-			if j==i {
-				if v[i]=='.' {
-					is=true
-				}else {
+			if j == i {
+				if v[i] == '.' {
+					is = true
+				} else {
 					return false
 				}
 			}
@@ -143,15 +148,14 @@ func Verify(t []string, j int) bool {
 }
 
 //delete .
-func DeletePoint(t []string ,i int) []string{
-	// str:=""
-	for _ ,v := range t {
-		for j, v := range v {
-			if i==j{
-				v[i]==
-			}
+
+func DeletePoint(t []string, i int) {
+	for j := 0; j < len(t); j++ {
+		if i == 0 {
+			t[j] = t[j][i+1:]
+		} else {
+			t[j] = t[j][:i] + t[j][i+1:]
 		}
-		
 	}
 
 }
