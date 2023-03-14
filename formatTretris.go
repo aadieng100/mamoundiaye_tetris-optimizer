@@ -1,20 +1,20 @@
 package main
 
 import (
-	"fmt"
 	"io/ioutil"
 	"os"
 	"strings"
 )
 
 // get all tetris in file
-func GetTetris() {
+func GetTetris() ([][]string, string) {
 	args := os.Args[1:]
 	file := args[0]
 
 	data, err := ioutil.ReadFile(file)
 	Error(err)
 
+	var newlistTetris [][]string
 	tetris := string(data)
 	if tetris[len(tetris)-1] == '\n' {
 		tetris = tetris[:len(tetris)-1]
@@ -26,24 +26,17 @@ func GetTetris() {
 		} else {
 			listTetris = strings.Split(tetris, "\n\n")
 		}
-		var newlistTetris [][]string
 		for _, v := range listTetris {
 			newlistTetris = append(newlistTetris, strings.Split(v, "\n"))
 		}
 		if IsValide(newlistTetris) {
-			fmt.Println("goood")
+			newlistTetris = Formate(newlistTetris)
+			return newlistTetris, ""
 		} else {
-			fmt.Println("ERROR")
+			return newlistTetris, "ERROR"
 		}
-	}else {
-		fmt.Println("ERROR")
-	}
-}
-
-// error management
-func Error(err error) {
-	if err != nil {
-		fmt.Println("ERROR")
+	} else {
+		return newlistTetris, "ERROR"
 	}
 }
 
@@ -76,6 +69,9 @@ func IslinkedDomino(s []string) bool {
 	domino := 0
 	for j, v := range s {
 		for i := 0; i < len(v); i++ {
+			if v[i] != '.' && v[i] != '#' {
+				return false
+			}
 			if v[i] == '#' {
 				if i+1 <= 3 && v[i+1] == '#' {
 					linkednum += 1
@@ -99,6 +95,58 @@ func IslinkedDomino(s []string) bool {
 	return isLinked
 }
 
-// //parse tetris
-// func Parse(){
-// }
+// parse tetris
+func Formatex(s [][]string) [][]string {
+	_s := [][]string{}
+	for _, v := range s {
+		_tetris := []string{}
+		for _, j := range v {
+			if strings.Contains(j, "#") {
+				_tetris = append(_tetris, j)
+			}
+		}
+		_s = append(_s, _tetris)
+	}
+
+	return _s
+}
+
+// delete verticale space
+func Formatey(s []string) [][]string {
+	_s := []string{}
+	line := s[0]
+	for i, v := range line {
+		if v=='.'{
+			if Verify(_s,i){
+
+			}
+		}
+	}
+
+}
+
+// verif if ze have . in y tetris
+func Verify(t []string, j int) bool {
+	is := false
+	for _, v := range t {
+		for i := 0; i < len(v); i++ {
+			if j==i {
+				if v[i]=='.' {
+					is=true
+				}else {
+					return false
+				}
+			}
+		}
+	}
+	return is
+}
+
+//delete .
+func DeletePoint(t []string ,i int) []string{
+	// str:=""
+	for _ ,v := range t {
+		v[i]==
+	}
+
+}
