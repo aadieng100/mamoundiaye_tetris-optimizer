@@ -15,6 +15,8 @@ func main() {
 	for _, v := range tetris {
 		tt = append(tt, strings.Join(v,"\n"))
 	}
+	// aaaa:="alpapie"
+	// fmt.Println(aaaa[:2]+aaaa[3:])
 	fmt.Println(strings.Join(tt,"\n\n"))
 }
 

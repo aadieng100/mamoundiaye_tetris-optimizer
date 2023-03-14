@@ -115,15 +115,14 @@ func Formatex(s [][]string) [][]string {
 }
 
 // delete verticale space
-func Formatey(s []string){
-	_s := []string{}
+func Formatey(s []string) {
 	line := s[0]
-	nbry:=0
+	nbry := 0
 	for i, v := range line {
 		if v == '.' {
-			if Verify(_s, i - nbry) {
-				DeletePoint(s ,i- nbry)
-				nbry+=1
+			if Verify(s, i-nbry) {
+				DeletePoint(s, i-nbry)
+				nbry += 1
 			}
 		}
 	}
@@ -147,8 +146,7 @@ func Verify(t []string, j int) bool {
 	return is
 }
 
-//delete .
-
+// delete .
 func DeletePoint(t []string, i int) {
 	for j := 0; j < len(t); j++ {
 		if i == 0 {
@@ -157,5 +155,4 @@ func DeletePoint(t []string, i int) {
 			t[j] = t[j][:i] + t[j][i+1:]
 		}
 	}
-
 }
