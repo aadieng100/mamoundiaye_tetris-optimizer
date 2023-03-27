@@ -34,6 +34,8 @@ func GetTetris() ([][]string, string) {
 			for _, v := range newlistTetris {
 				Formatey(v)
 			}
+			TransformToAlpha(newlistTetris)
+			
 			return newlistTetris, ""
 		} else {
 			return newlistTetris, "ERROR"
@@ -153,6 +155,17 @@ func DeletePoint(t []string, i int) {
 			t[j] = t[j][i+1:]
 		} else {
 			t[j] = t[j][:i] + t[j][i+1:]
+		}
+	}
+}
+
+func TransformToAlpha(t [][]string){
+	alphabet := []rune("ABCDEFGHIJKLMNOPKRSTUVWXYZ")
+	for i, v := range t {
+		for j := 0; j < len(v); j++ {
+			if i < 26 {
+				v[j]=strings.ReplaceAll(v[j],"#",string(alphabet[i]))
+			}
 		}
 	}
 }

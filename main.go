@@ -8,19 +8,26 @@ import (
 var tetris, err = GetTetris()
 
 func main() {
-	
+
 	if err != "" {
-		fmt.Println("ERROR")
-		return 
+		fmt.Println("\033[31mERROR\033[0m")
+		return
 	}
-	tt:=[]string{}
-	for _, v := range tetris {
-		tt = append(tt, strings.Join(v,"\n"))
+	printsquaretetris()
+}
+
+func printsquaretetris() {
+	tt := []string{}
+	for _, v := range Resolve(tetris) {
+		s := ""
+		for _, y := range v {
+			s += string(y)
+		}
+		tt = append(tt, s)
 	}
-	// aaaa:="alpapie"
-	// fmt.Println(aaaa[:2]+aaaa[3:])
-	fmt.Println(strings.Join(tt,"\n\n"))
-	fmt.Println(Resolve())
+
+	fmt.Println(sizesquare)
+	fmt.Println(strings.Join(tt, "\n"))
 }
 
 // error management
