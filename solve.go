@@ -1,8 +1,10 @@
 package main
 
-import "math"
+import (
+	"math"
+)
 
-var sizesquare = GetsQuare(tetris)
+var sizesquare = GetsQuare(tetris)+2
 var squaretetris = [][]rune{}
 
 type onetetris struct {
@@ -11,7 +13,7 @@ type onetetris struct {
 	heigth int
 }
 
-func Resolve(tetris [][]string) [][]rune {
+func Resolve(tetris [][]string) {
 
 	for i := 0; i < sizesquare; i++ {
 		tab := []rune{}
@@ -20,30 +22,70 @@ func Resolve(tetris [][]string) [][]rune {
 		}
 		squaretetris = append(squaretetris, tab)
 	}
-	// for _, v := range tetris {
-	// 	PlaceThetetris(v)
-	// }
-	return squaretetris
+	PlaceThetetris(tetris)
+	Printsquaretetris()
 }
-//place the tetris
-func PlaceThetetris(onetetris []string) {
-	j := 0
-	for i := 0; i < len(onetetris); i++ {
 
-		j++
+//get pposition of tetris
+func GetPosition(tetris onetetris, x, y int, isvalide bool) (int, int, bool) {
+
+	for i := 0; i < tetris.heigth; i++ {
+		for j := 0; j < tetris.width; j++ {
+			if y+tetris.heigth <= sizesquare && x+tetris.width <= sizesquare && (squaretetris[y+i][x+j] == '.' ) {
+				isvalide = true
+			} else {
+				isvalide = false
+				break
+			}
+		}
+		if !isvalide {
+			break
+		}
+	}
+	if isvalide || y == sizesquare-1 {
+		return x, y, isvalide
+	}
+	if !isvalide && x < sizesquare-1 {
+		x++
+	}
+	if !isvalide && x == sizesquare-1 {
+		y++
+		x = 0
+	}
+
+	return GetPosition(tetris, x, y, isvalide)
+}
+
+//place one tetris in squarboard
+func PlaceOnetetris(x, y int, ontetris onetetris) {
+	for i := 0; i < ontetris.heigth; i++ {
+		for j := 0; j < ontetris.width; j++ {
+			squaretetris[y+i][x+j] = ontetris.data[i][j]
+		}
+	}
+}
+
+//place the tetris
+func PlaceThetetris(tetris [][]string) {
+	tetrist := Strucoftetrislist(tetris)
+	for _, v := range tetrist {
+		// fmt.Println(v)
+		x, y := 0, 0
+		is := false
+		t, g, o := GetPosition(v, x, y, is)
+		if o {
+			PlaceOnetetris(t, g, v)
+		}
 	}
 }
 
 //get the size of square
 func GetsQuare(tetris [][]string) int {
 	v := int(math.Ceil(math.Sqrt(float64(len(tetris) * 4))))
-	if v >= 4 {
-		return v
-	}
-	return 4
+	return v
 }
 
-func strucoftetrislist(t [][]string) []onetetris {
+func Strucoftetrislist(t [][]string) []onetetris {
 	_tetriste := []onetetris{}
 	for _, v := range t {
 		_tetris := [][]rune{}

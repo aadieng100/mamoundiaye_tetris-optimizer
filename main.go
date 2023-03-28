@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"io/ioutil"
 	"strings"
 )
 
@@ -13,21 +14,31 @@ func main() {
 		fmt.Println("\033[31mERROR\033[0m")
 		return
 	}
-	printsquaretetris()
+	Resolve(tetris)
+	TransformToAlpha(tetris)
+	writetetris(tetris)
 }
 
-func printsquaretetris() {
+func Printsquaretetris() {
 	tt := []string{}
-	for _, v := range Resolve(tetris) {
+	for _, v := range squaretetris {
 		s := ""
 		for _, y := range v {
 			s += string(y)
 		}
 		tt = append(tt, s)
 	}
-
-	fmt.Println(sizesquare)
 	fmt.Println(strings.Join(tt, "\n"))
+	// fmt.Println(Resolve(tetris))
+}
+func writetetris(tetris [][]string) {
+	s := []string{}
+	for _, v := range tetris {
+		s = append(s, strings.Join(v, "\n"))
+	}
+	towrite := []byte(strings.Join(s, "\n\n"))
+	err:= ioutil.WriteFile("alphatetris.txt", towrite, 0777)
+	Error(err)
 }
 
 // error management
