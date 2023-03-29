@@ -4,14 +4,18 @@ import (
 	"math"
 )
 
-var sizesquare = GetsQuare(tetris)+2
+var sizesquare = GetsQuare(tetris)
 var squaretetris = [][]rune{}
+var model = [][]rune{}
+var roted = 0
+var solved = []onetetris{}
 
 type onetetris struct {
 	data   [][]rune
 	width  int
 	heigth int
 }
+var tetrist = Strucoftetrislist(tetris)
 
 func Resolve(tetris [][]string) {
 
@@ -20,9 +24,9 @@ func Resolve(tetris [][]string) {
 		for i := 0; i < sizesquare; i++ {
 			tab = append(tab, '.')
 		}
-		squaretetris = append(squaretetris, tab)
+		model = append(model, tab)
 	}
-	PlaceThetetris(tetris)
+	PlaceThetetris(tetrist)
 	Printsquaretetris()
 }
 
@@ -31,7 +35,7 @@ func GetPosition(tetris onetetris, x, y int, isvalide bool) (int, int, bool) {
 
 	for i := 0; i < tetris.heigth; i++ {
 		for j := 0; j < tetris.width; j++ {
-			if y+tetris.heigth <= sizesquare && x+tetris.width <= sizesquare && (squaretetris[y+i][x+j] == '.' ) {
+			if y+tetris.heigth <= sizesquare && x+tetris.width <= sizesquare && (squaretetris[y+i][x+j] == '.') {
 				isvalide = true
 			} else {
 				isvalide = false
@@ -66,16 +70,25 @@ func PlaceOnetetris(x, y int, ontetris onetetris) {
 }
 
 //place the tetris
-func PlaceThetetris(tetris [][]string) {
-	tetrist := Strucoftetrislist(tetris)
-	for _, v := range tetrist {
-		// fmt.Println(v)
+func PlaceThetetris(tetris []onetetris) {
+	squaretetris=model
+	for i := 0; i < len(tetris); i++ {
 		x, y := 0, 0
 		is := false
-		t, g, o := GetPosition(v, x, y, is)
+		t, g, o := GetPosition(tetris[i], x, y, is)
 		if o {
-			PlaceOnetetris(t, g, v)
+			PlaceOnetetris(t, g, tetris[i])
+			solved = append(solved, tetris[i])
+		} else if roted < len(tetris)-1 {
+			squaretetris=model
+			solved=[]onetetris{}
+			roted++
+			i = -1
 		}
+	}
+	for len(tetris) != len(solved) {
+		Resizeboard()
+		PlaceThetetris(tetris)
 	}
 }
 
@@ -104,4 +117,11 @@ func Strucoftetrislist(t [][]string) []onetetris {
 		_tetriste = append(_tetriste, bb)
 	}
 	return _tetriste
+}
+
+func Resizeboard(){
+	for i := 0; i < len(model); i++ {
+		model[i] = append(model[i], '.')
+	}
+	model=append(model, model[0])
 }
