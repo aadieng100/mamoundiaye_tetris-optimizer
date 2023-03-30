@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"io/ioutil"
+	"os"
 	"strings"
 )
 
@@ -19,7 +20,7 @@ func main() {
 	writetetris(tetris)
 }
 
-func Printsquaretetris() {
+func Printsquaretetris(squaretetris [][]rune) {
 	tt := []string{}
 	for _, v := range squaretetris {
 		s := ""
@@ -41,9 +42,22 @@ func writetetris(tetris [][]string) {
 	Error(err)
 }
 
+func CountPoint( t [][]rune) int{
+	i:=0
+	for _, v := range t {
+		for _, y := range v {
+			if y=='.' {
+				i++
+			}
+		}
+	}
+	return i
+}
+
 // error management
 func Error(err error) {
 	if err != nil {
-		panic("ERROR")
+		fmt.Println("ERROR")
+		os.Exit(0)
 	}
 }

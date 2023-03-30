@@ -8,40 +8,45 @@ import (
 
 // get all tetris in file
 func GetTetris() ([][]string, string) {
-	args := os.Args[1:]
-	file := args[0]
+	newlistTetris := [][]string{}
+	if len(os.Args)==2{
 
-	data, err := ioutil.ReadFile(file)
-	Error(err)
-
-	var newlistTetris [][]string
-	tetris := string(data)
-	if tetris[len(tetris)-1] == '\n' {
-		tetris = tetris[:len(tetris)-1]
-	}
-	if len(strings.Split(tetris, "\n")) >= 4 {
-		var listTetris []string
-		if len(strings.Split(tetris, "\n")) == 4 {
-			listTetris = append(listTetris, tetris)
-		} else {
-			listTetris = strings.Split(tetris, "\n\n")
+		args := os.Args[1:]
+		file := args[0]
+	
+		data, err := ioutil.ReadFile(file)
+		Error(err)
+	
+		tetris := string(data)
+		if tetris[len(tetris)-1] == '\n' {
+			tetris = tetris[:len(tetris)-1]
 		}
-		for _, v := range listTetris {
-			newlistTetris = append(newlistTetris, strings.Split(v, "\n"))
-		}
-		if IsValide(newlistTetris) {
-			newlistTetris = Formatex(newlistTetris)
-			for _, v := range newlistTetris {
-				Formatey(v)
+		if len(strings.Split(tetris, "\n")) >= 4 {
+			var listTetris []string
+			if len(strings.Split(tetris, "\n")) == 4 {
+				listTetris = append(listTetris, tetris)
+			} else {
+				listTetris = strings.Split(tetris, "\n\n")
 			}
-			TransformToAlpha(newlistTetris)
-			
-			return newlistTetris, ""
+			for _, v := range listTetris {
+				newlistTetris = append(newlistTetris, strings.Split(v, "\n"))
+			}
+			if IsValide(newlistTetris) {
+				newlistTetris = Formatex(newlistTetris)
+				for _, v := range newlistTetris {
+					Formatey(v)
+				}
+				TransformToAlpha(newlistTetris)
+				
+				return newlistTetris, ""
+			} else {
+				return newlistTetris, "ERROR"
+			}
 		} else {
 			return newlistTetris, "ERROR"
 		}
-	} else {
-		return newlistTetris, "ERROR"
+	}else{
+		return newlistTetris,"ERROR"
 	}
 }
 

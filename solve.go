@@ -1,13 +1,12 @@
 package main
 
 import (
+	"fmt"
 	"math"
 )
 
 var sizesquare = GetsQuare(tetris)
-var squaretetris = [][]rune{}
-var model = [][]rune{}
-var roted = 0
+// var roted = 0
 var solved = []onetetris{}
 
 type onetetris struct {
@@ -18,7 +17,8 @@ type onetetris struct {
 var tetrist = Strucoftetrislist(tetris)
 
 func Resolve(tetris [][]string) {
-
+	var squaretetris = [][]rune{}
+	var model = [][]rune{}
 	for i := 0; i < sizesquare; i++ {
 		tab := []rune{}
 		for i := 0; i < sizesquare; i++ {
@@ -26,16 +26,23 @@ func Resolve(tetris [][]string) {
 		}
 		model = append(model, tab)
 	}
-	PlaceThetetris(tetrist)
-	Printsquaretetris()
+	squaretetris=PlaceThetetris(tetrist,model)
+	for len(tetris) != len(solved) {
+		model=Resizeboard(model)
+		squaretetris=PlaceThetetris(tetrist,model)
+	}
+	Printsquaretetris(squaretetris)
+	fmt.Println(CountPoint(squaretetris))
 }
 
 //get pposition of tetris
-func GetPosition(tetris onetetris, x, y int, isvalide bool) (int, int, bool) {
+func GetPosition(tetris onetetris, x, y int, isvalide bool,squaretetris [][]rune) (int, int, bool) {
 
 	for i := 0; i < tetris.heigth; i++ {
 		for j := 0; j < tetris.width; j++ {
-			if y+tetris.heigth <= sizesquare && x+tetris.width <= sizesquare && (squaretetris[y+i][x+j] == '.') {
+			if (tetris.data[i][j]=='.'){
+				isvalide = true
+			}else if y+tetris.heigth <= len(squaretetris) && x+tetris.width <= len(squaretetris) && (squaretetris[y+i][x+j] == '.' ) {
 				isvalide = true
 			} else {
 				isvalide = false
@@ -57,39 +64,46 @@ func GetPosition(tetris onetetris, x, y int, isvalide bool) (int, int, bool) {
 		x = 0
 	}
 
-	return GetPosition(tetris, x, y, isvalide)
+	return GetPosition(tetris, x, y, isvalide,squaretetris)
 }
 
 //place one tetris in squarboard
-func PlaceOnetetris(x, y int, ontetris onetetris) {
+func PlaceOnetetris(x, y int, ontetris onetetris,squaretetris [][]rune) {
 	for i := 0; i < ontetris.heigth; i++ {
 		for j := 0; j < ontetris.width; j++ {
-			squaretetris[y+i][x+j] = ontetris.data[i][j]
+			if ontetris.data[i][j]=='.'{
+				continue
+			}else{
+				squaretetris[y+i][x+j] = ontetris.data[i][j]
+			}
 		}
 	}
 }
 
 //place the tetris
-func PlaceThetetris(tetris []onetetris) {
-	squaretetris=model
+func PlaceThetetris(tetris []onetetris,model [][]rune) [][]rune{
+	squaretetris:=make([][]rune, len(model))
+	Copyrunes(squaretetris,model)
+	solved=[]onetetris{}
+	roted:=0
 	for i := 0; i < len(tetris); i++ {
 		x, y := 0, 0
 		is := false
-		t, g, o := GetPosition(tetris[i], x, y, is)
+		t, g, o := GetPosition(tetris[i], x, y, is,squaretetris)
 		if o {
-			PlaceOnetetris(t, g, tetris[i])
+			PlaceOnetetris(t, g, tetris[i],squaretetris)
 			solved = append(solved, tetris[i])
-		} else if roted < len(tetris)-1 {
-			squaretetris=model
+		} else if !o && roted < len(tetris){
+			Copyrunes(squaretetris,model)
 			solved=[]onetetris{}
+			rotateRight(tetris,1)
 			roted++
 			i = -1
+		}else if !o && roted >= len(tetris){
+			break
 		}
 	}
-	for len(tetris) != len(solved) {
-		Resizeboard()
-		PlaceThetetris(tetris)
-	}
+	return squaretetris
 }
 
 //get the size of square
@@ -119,9 +133,25 @@ func Strucoftetrislist(t [][]string) []onetetris {
 	return _tetriste
 }
 
-func Resizeboard(){
+func Resizeboard(model [][]rune) [][]rune{
 	for i := 0; i < len(model); i++ {
 		model[i] = append(model[i], '.')
 	}
-	model=append(model, model[0])
+	return append(model, model[0])
+}
+
+func Copyrunes(b,a [][]rune ){
+	for i := range a {
+		b[i] = make([]rune, len(a[i]))
+		copy(b[i], a[i])
+	}
+}
+
+func rotateRight(arr []onetetris, k int) {
+    n := len(arr)
+    k = k % n
+    temp := make([]onetetris, k)
+    copy(temp, arr[n-k:])
+    copy(arr[k:], arr[:n-k])
+    copy(arr, temp)
 }
