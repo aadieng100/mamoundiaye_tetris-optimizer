@@ -19,6 +19,7 @@ var tetrist = Strucoftetrislist(tetris)
 func Resolve(tetris [][]string) {
 	var squaretetris = [][]rune{}
 	var model = [][]rune{}
+	r:=0
 	for i := 0; i < sizesquare; i++ {
 		tab := []rune{}
 		for i := 0; i < sizesquare; i++ {
@@ -27,12 +28,24 @@ func Resolve(tetris [][]string) {
 		model = append(model, tab)
 	}
 	squaretetris=PlaceThetetris(tetrist,model)
+	// Printsquaretetris(squaretetris)
+	// fmt.Println("")
+	for r < len(tetrist) && len(tetrist) != len(solved) {
+		rotateRight(tetrist,1)
+		squaretetris=PlaceThetetris(tetrist,model)
+		Printsquaretetris(squaretetris)
+		// fmt.Println(len(solved))
+		// fmt.Println(CountPoint(squaretetris))
+	    fmt.Println(r)
+		r++
+	}
 	for len(tetris) != len(solved) {
 		model=Resizeboard(model)
 		squaretetris=PlaceThetetris(tetrist,model)
 	}
 	Printsquaretetris(squaretetris)
 	fmt.Println(CountPoint(squaretetris))
+	fmt.Println("")
 }
 
 //get pposition of tetris
@@ -93,13 +106,14 @@ func PlaceThetetris(tetris []onetetris,model [][]rune) [][]rune{
 		if o {
 			PlaceOnetetris(t, g, tetris[i],squaretetris)
 			solved = append(solved, tetris[i])
-		} else if !o && roted < len(tetris){
+		} else if !o && roted < len(tetris)-1{
 			Copyrunes(squaretetris,model)
 			solved=[]onetetris{}
-			rotateRight(tetris,1)
+			rotateRight(tetris[1:],1)
+			
 			roted++
 			i = -1
-		}else if !o && roted >= len(tetris){
+		}else if !o && roted > len(tetris)*2 -1{
 			break
 		}
 	}

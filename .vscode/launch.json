@@ -10,7 +10,7 @@
             "request": "launch",
             "mode": "auto",
             "program": "${fileDirname}",
-            "args": ["./test/simple.txt"]
+            "args": ["./test/tetris.txt"]
         }
     ]
 }
