@@ -1,25 +1,40 @@
-A
-A
-A
-A
+AA
+AA
 
-BBBB
+B.
+BB
+B.
 
-CCC
-..C
+.CC
+CC.
 
-.DD
-DD.
+DD
+DD
 
+.E
 EE
-EE
+E.
 
-FF.
-.FF
+FFF
+..F
 
 GG
 .G
 .G
 
-HHH
-.H.
+HH
+HH
+
+.II
+II.
+
+JJ
+.J
+.J
+
+K.
+KK
+.K
+
+LLL
+.L.

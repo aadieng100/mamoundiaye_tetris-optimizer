@@ -24,3 +24,50 @@ N=5, K=6:
 enter image description here
 
 If you are interested, I can post the code.
+func permute(nums []int) [][]int {
+    if len(nums) == 0 {
+        return [][]int{}
+    }
+    if len(nums) == 1 {
+        return [][]int{{nums[0]}}
+    }
+    var result [][]int
+    for i := 0; i < len(nums); i++ {
+        remaining := make([]int, len(nums)-1)
+        copy(remaining, nums[:i])
+        copy(remaining[i:], nums[i+1:])
+        subPermutations := permute(remaining)
+        for _, p := range subPermutations {
+            result = append(result, append([]int{nums[i]}, p...))
+        }
+    }
+    return result
+}
+
+
+
+
+
+func permutetetris(arr []onetetris, model [][]rune,squaretetris[][]rune) [][]onetetris {
+    if len(arr) == 0 {
+        return [][]onetetris{}
+    }
+    if len(arr) == 1 {
+        return [][]onetetris{{arr[0]}}
+    }
+    var result [][]onetetris
+    for i := 0; i < len(arr); i++ {
+        remaining := make([]onetetris, len(arr)-1)
+        copy(remaining, arr[:i])
+        copy(remaining[i:], arr[i+1:])
+        subPermutations := permutetetris(remaining,model,squaretetris)
+        for _, p := range subPermutations {
+			squaretetris=PlaceThetetris(append([]onetetris{arr[i]}, p...),model)
+			if len(solved)==len(tetrist){
+				break
+			}
+            // result = append(result, append([]onetetris{arr[i]}, p...))
+        }
+    }
+    return result
+}

@@ -16,8 +16,35 @@ func main() {
 		return
 	}
 	Resolve(tetris)
+	// bap := []string{"a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m"}
+	// b := 0
+	// for b < len(bap) {
+	// 	a := 0
+	// 	bap=rotateRights(bap, 1)
+	// 	for a < len(bap)-1 {
+	// 		tab:=append(bap[:1],rotateRights(bap[1:], 1)...)
+	// 		fmt.Println(tab)
+	// 		a++
+	// 	}
+	// 	fmt.Println(bap)
+	// 	b++
+	// }
+	
+	// alltetrisp:=[][]onetetris{}
+	// alltetrisp=permutetetris(tetrist)
+	// fmt.Println(alltetrisp)
 	TransformToAlpha(tetris)
 	writetetris(tetris)
+}
+
+func rotateRights(arr []string, k int) []string {
+	n := len(arr)
+	k = k % n
+	temp := make([]string, k)
+	copy(temp, arr[n-k:])
+	copy(arr[k:], arr[:n-k])
+	copy(arr, temp)
+	return arr
 }
 
 func Printsquaretetris(squaretetris [][]rune) {
@@ -38,15 +65,15 @@ func writetetris(tetris [][]string) {
 		s = append(s, strings.Join(v, "\n"))
 	}
 	towrite := []byte(strings.Join(s, "\n\n"))
-	err:= ioutil.WriteFile("alphatetris.txt", towrite, 0777)
+	err := ioutil.WriteFile("alphatetris.txt", towrite, 0777)
 	Error(err)
 }
 
-func CountPoint( t [][]rune) int{
-	i:=0
+func CountPoint(t [][]rune) int {
+	i := 0
 	for _, v := range t {
 		for _, y := range v {
-			if y=='.' {
+			if y == '.' {
 				i++
 			}
 		}
