@@ -1,4 +1,4 @@
-# Tetris Optimizer
+# [Tetris Optimizer](https://github.com/01-edu/public/tree/master/subjects/tetris-optimizer)
 ## Introduction
 we have created a program that when you give it a list of tetris files as input, arranges all the tetris in a minimum square
 ## for run the program you made
