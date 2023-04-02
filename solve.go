@@ -89,6 +89,7 @@ func solve(squaretetris [][]rune, pieces []onetetris, idx int) bool {
 				if solve(squaretetris, pieces, idx+1) {
 					return true
 				}
+				Printsquaretetris(squaretetris)
 				RemoveTetris(squaretetris, pieces[idx], i, j)
 			}
 		}
