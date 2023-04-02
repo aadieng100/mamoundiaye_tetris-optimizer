@@ -2,51 +2,26 @@ package main
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"strings"
 )
 
-var tetris, err = GetTetris()
+//********************AFTER TRAITEMENT OF TRETRIS******************
+var tetris, err = GetTetris("")
 
 func main() {
 
 	if err != "" {
-		fmt.Println("\033[31mERROR\033[0m")
+		fmt.Println("\033[31m",err,"\033[0m")
 		return
 	}
-	Resolve(tetris)
-	// bap := []string{"a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m"}
-	// b := 0
-	// for b < len(bap) {
-	// 	a := 0
-	// 	bap=rotateRights(bap, 1)
-	// 	for a < len(bap)-1 {
-	// 		tab:=append(bap[:1],rotateRights(bap[1:], 1)...)
-	// 		fmt.Println(tab)
-	// 		a++
-	// 	}
-	// 	fmt.Println(bap)
-	// 	b++
-	// }
-	
-	// alltetrisp:=[][]onetetris{}
-	// alltetrisp=permutetetris(tetrist)
-	// fmt.Println(alltetrisp)
-	TransformToAlpha(tetris)
-	writetetris(tetris)
+	data:=Resolve(tetris)
+	Printsquaretetris(data)
+	fmt.Println("EMPTY PONIT NUMBER: ",CountPoint(data))
+	fmt.Println("")
 }
 
-func rotateRights(arr []string, k int) []string {
-	n := len(arr)
-	k = k % n
-	temp := make([]string, k)
-	copy(temp, arr[n-k:])
-	copy(arr[k:], arr[:n-k])
-	copy(arr, temp)
-	return arr
-}
-
+//*******************PRINT THE SQUARE AFTER PLACE ALL TETRIS********************
 func Printsquaretetris(squaretetris [][]rune) {
 	tt := []string{}
 	for _, v := range squaretetris {
@@ -57,18 +32,9 @@ func Printsquaretetris(squaretetris [][]rune) {
 		tt = append(tt, s)
 	}
 	fmt.Println(strings.Join(tt, "\n"))
-	// fmt.Println(Resolve(tetris))
-}
-func writetetris(tetris [][]string) {
-	s := []string{}
-	for _, v := range tetris {
-		s = append(s, strings.Join(v, "\n"))
-	}
-	towrite := []byte(strings.Join(s, "\n\n"))
-	err := ioutil.WriteFile("alphatetris.txt", towrite, 0777)
-	Error(err)
 }
 
+//*********************COUNT EMPTY POINT AFTER PLACE ALL TETRIS*****************
 func CountPoint(t [][]rune) int {
 	i := 0
 	for _, v := range t {
@@ -81,7 +47,7 @@ func CountPoint(t [][]rune) int {
 	return i
 }
 
-// error management
+//*************MANAGE ERROR****************
 func Error(err error) {
 	if err != nil {
 		fmt.Println("ERROR")

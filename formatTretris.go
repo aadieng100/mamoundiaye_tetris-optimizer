@@ -6,17 +6,13 @@ import (
 	"strings"
 )
 
-// get all tetris in file
-func GetTetris() ([][]string, string) {
+// ****************GET TETRIST IN FILE ************************
+func GetTetris(filet string) ([][]string, string) {
 	newlistTetris := [][]string{}
-	if len(os.Args)==2{
-
-		args := os.Args[1:]
-		file := args[0]
-	
-		data, err := ioutil.ReadFile(file)
+	if filet !="" {
+		data, err := ioutil.ReadFile(filet)
 		Error(err)
-	
+		
 		tetris := string(data)
 		if tetris[len(tetris)-1] == '\n' {
 			tetris = tetris[:len(tetris)-1]
@@ -40,17 +36,54 @@ func GetTetris() ([][]string, string) {
 				
 				return newlistTetris, ""
 			} else {
-				return newlistTetris, "ERROR"
+				return newlistTetris, "ERROR LINKED TETRIS OR THE NUMBER OF DOMINO"
 			}
-		} else {
-			return newlistTetris, "ERROR"
-		}
+		} 
+		return newlistTetris, "ERROR ON NUMBER OF LINE IN TRETROMINOS"
 	}else{
-		return newlistTetris,"ERROR"
+		if len(os.Args)==2{
+	
+			args := os.Args[1:]
+			file := args[0]
+		
+			data, err := ioutil.ReadFile(file)
+			Error(err)
+			
+			tetris := string(data)
+			if tetris[len(tetris)-1] == '\n' {
+				tetris = tetris[:len(tetris)-1]
+			}
+			if len(strings.Split(tetris, "\n")) >= 4 {
+				var listTetris []string
+				if len(strings.Split(tetris, "\n")) == 4 {
+					listTetris = append(listTetris, tetris)
+				} else {
+					listTetris = strings.Split(tetris, "\n\n")
+				}
+				for _, v := range listTetris {
+					newlistTetris = append(newlistTetris, strings.Split(v, "\n"))
+				}
+				if IsValide(newlistTetris) {
+					newlistTetris = Formatex(newlistTetris)
+					for _, v := range newlistTetris {
+						Formatey(v)
+					}
+					TransformToAlpha(newlistTetris)
+					
+					return newlistTetris, ""
+				} else {
+					return newlistTetris, "ERROR LINKED TETRIS OR THE NUMBER OF DOMINO"
+				}
+			} else {
+				return newlistTetris, "ERROR ON NUMBER OF LINE IN TRETROMINOS"
+			}
+		}else{ 
+			return newlistTetris,"ARGUMENTs ERROR"
+		}
 	}
 }
 
-// verif if we vahe good tetris
+// ****************************VERIF IF WE HAVE GOOD TETRIS******************
 func IsValide(s [][]string) bool {
 	is_tetris := false
 	for _, v := range s {
@@ -72,7 +105,7 @@ func IsValide(s [][]string) bool {
 	return is_tetris
 }
 
-// verif if domino are linked
+//*********************************** VERIF IF DOMINO ARE LINKED****************
 func IslinkedDomino(s []string) bool {
 	isLinked := false
 	linkednum := 0
@@ -105,7 +138,7 @@ func IslinkedDomino(s []string) bool {
 	return isLinked
 }
 
-// parse tetris
+//********************************** PARSE TETRIS **************************
 func Formatex(s [][]string) [][]string {
 	_s := [][]string{}
 	for _, v := range s {
@@ -121,7 +154,7 @@ func Formatex(s [][]string) [][]string {
 	return _s
 }
 
-// delete verticale space
+//**********************************DELETE VERTICAL SPACE
 func Formatey(s []string) {
 	line := s[0]
 	nbry := 0
@@ -136,7 +169,7 @@ func Formatey(s []string) {
 
 }
 
-// verif if ze have . in y tetris
+// ***********************VERIF IF WE HAVE . IN y TETRIS*********************************
 func Verify(t []string, j int) bool {
 	is := false
 	for _, v := range t {
@@ -153,7 +186,7 @@ func Verify(t []string, j int) bool {
 	return is
 }
 
-// delete .
+// *****************************DELETE ..****************************
 func DeletePoint(t []string, i int) {
 	for j := 0; j < len(t); j++ {
 		if i == 0 {
@@ -163,7 +196,7 @@ func DeletePoint(t []string, i int) {
 		}
 	}
 }
-
+//*************************TRANSFORM TO ALPHA CARACTER THE TETRIS*****
 func TransformToAlpha(t [][]string){
 	alphabet := []rune("ABCDEFGHIJKLMNOPKRSTUVWXYZ")
 	for i, v := range t {
