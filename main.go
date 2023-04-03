@@ -50,7 +50,7 @@ func CountPoint(t [][]rune) int {
 //*************MANAGE ERROR****************
 func Error(err error) {
 	if err != nil {
-		fmt.Println("ERROR")
+		fmt.Println("\033[31mERROR FILE: THE FILE NAME IS INCORRECT\033[0m")
 		os.Exit(0)
 	}
 }
